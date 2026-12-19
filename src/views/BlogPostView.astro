@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { formatDate, localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { getPosts, postSlug, type Post } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	post: Post;
+}
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+
+const otherLang: Lang = lang === 'en' ? 'zh' : 'en';
+const slug: string = postSlug(post);
+const translated: boolean = (await getPosts(otherLang)).some((p) => postSlug(p) === slug);
+const altPath: string = translated ? localizePath(`/blog/${slug}/`, otherLang) : localizePath('/blog/', otherLang);
+---
+<BaseLayout lang={lang} title={post.data.title} description={post.data.description} altPath={altPath} hasTranslation={translated} ogType="article">
+	<article class="container post">
+		<a class="text-link back" href={localizePath('/blog/', lang)}><Icon name="arrow-left" /> {t('blog.back')}</a>
+		<header class="post-head">
+			<time class="post-date" datetime={post.data.pubDate.toISOString()}>
+				<Icon name="calendar" size="16" /> {formatDate(post.data.pubDate, lang)}
+			</time>
+			<h1 class="page-title">{post.data.title}</h1>
+			<p class="page-subtitle">{post.data.description}</p>
+			{post.data.tags.length > 0 && (
+				<ul class="chip-list">
+					{post.data.tags.map((tag) => <li class="chip">#{tag}</li>)}
+				</ul>
+			)}
+		</header>
+		<div class="rainbow-bar divider"></div>
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.post {
+		max-width: 800px;
+		padding-top: clamp(1.75rem, 5vw, 3rem);
+	}
+
+	.back {
+		margin-bottom: 1.75rem;
+	}
+
+	.post-head {
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.post-date {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--text-faint);
+		font-weight: 700;
+	}
+
+	.post-head .chip-list {
+		margin-top: 0.4rem;
+	}
+
+	.divider {
+		width: 72px;
+		margin: 2rem 0 2.25rem;
+	}
+</style>

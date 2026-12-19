@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const skills = [
+	{ emoji: '🖥️', title: t('about.skills.desktop'), items: ['C#', '.NET', 'WPF', 'XAML', 'UWP', 'HandyControl'] },
+	{ emoji: '🎮', title: t('about.skills.games'), items: ['Unity', 'C#', 'HLSL'] },
+	{ emoji: '🌐', title: t('about.skills.web'), items: ['HTML', 'CSS', 'TypeScript', 'Astro'] },
+	{ emoji: '🧰', title: t('about.skills.tools'), items: ['Visual Studio', 'Git', 'GitHub Actions', 'Inno Setup'] },
+];
+
+const dreams = [
+	{ emoji: '🧊', text: t('about.dream1') },
+	{ emoji: '🎞️', text: t('about.dream2') },
+	{ emoji: '🕹️', text: t('about.dream3') },
+];
+---
+<BaseLayout lang={lang} title={t('about.title')} description={t('about.p1')}>
+	<section class="container page-hero about-hero">
+		<img class="about-avatar" src={site.avatar} alt="" width="460" height="460" />
+		<div>
+			<h1 class="page-title">{t('about.title')}</h1>
+			<p class="page-subtitle">{t('about.subtitle')}</p>
+		</div>
+	</section>
+
+	<section class="container about-grid">
+		<div class="bio">
+			<p>{t('about.p1')}</p>
+			<p>{t('about.p2')}</p>
+			<p>{t('about.p3')}</p>
+			<ul class="chip-list facts">
+				<li class="chip">{t('home.pronouns')}</li>
+				<li class="chip">🐺 {t('home.species')}</li>
+				<li class="chip">🏳️‍🌈 {t('home.pride')}</li>
+				<li class="chip">🍔 🍟 🌭 🍿 🍕</li>
+			</ul>
+		</div>
+
+		<aside class="contact card">
+			<h2 class="side-title">{t('about.contact')}</h2>
+			<a class="contact-row" href={`mailto:${site.email}`}>
+				<Icon name="mail" size="20" />
+				<span>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</span>
+			</a>
+			<a class="contact-row" href={site.github} target="_blank" rel="noopener">
+				<Icon name="github" size="20" />
+				<span>github.com/RainbowWolfer</span>
+			</a>
+		</aside>
+	</section>
+
+	<section class="section container">
+		<h2 class="section-title">{t('about.skills')}</h2>
+		<div class="skills">
+			{skills.map((group) => (
+				<div class="skill card">
+					<h3 class="skill-title"><span aria-hidden="true">{group.emoji}</span> {group.title}</h3>
+					<ul class="chip-list">
+						{group.items.map((item) => <li class="chip">{item}</li>)}
+					</ul>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="container">
+		<h2 class="section-title">{t('about.dreams')}</h2>
+		<ul class="dreams">
+			{dreams.map((d) => (
+				<li class="dream card">
+					<span class="dream-emoji" aria-hidden="true">{d.emoji}</span>
+					<span>{d.text}</span>
+				</li>
+			))}
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.about-hero {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.about-avatar {
+		width: clamp(84px, 14vw, 120px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 4px solid var(--surface);
+		box-shadow: 0 0 0 3px var(--accent), var(--shadow-glow);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr 340px;
+		gap: 2rem;
+		align-items: start;
+		margin-top: 1rem;
+	}
+
+	.bio {
+		display: grid;
+		gap: 1.1rem;
+		font-size: 1.12rem;
+		color: var(--text-muted);
+		max-width: 65ch;
+	}
+
+	.facts {
+		margin-top: 0.4rem;
+	}
+
+	.contact {
+		display: grid;
+		gap: 0.5rem;
+		padding: 1.4rem;
+	}
+
+	.side-title {
+		font-size: 1.15rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.contact-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.85rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border);
+		background: var(--surface-2);
+		color: var(--text-muted);
+		font-weight: 600;
+		min-width: 0;
+		transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.12s var(--ease);
+	}
+
+	.contact-row:hover {
+		color: var(--text);
+		border-color: var(--accent);
+		background: var(--surface-hover);
+	}
+
+	.contact-row:active {
+		transform: scale(0.98);
+	}
+
+	.contact-row :global(svg) {
+		flex: none;
+	}
+
+	.skills {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.skill {
+		padding: 1.4rem;
+	}
+
+	.skill-title {
+		font-size: 1.2rem;
+		margin-bottom: 0.9rem;
+	}
+
+	.dreams {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.dream {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.2rem 1.4rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.15rem;
+		transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+	}
+
+	.dream:hover {
+		transform: translateY(-3px);
+		border-color: var(--border-strong);
+	}
+
+	.dream-emoji {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border-radius: 16px;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		font-size: 1.6rem;
+	}
+
+	@media (max-width: 859.98px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getPosts } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+---
+<BaseLayout lang={lang} title={t('blog.title')} description={t('blog.subtitle')}>
+	<section class="container page-hero">
+		<h1 class="page-title">{t('blog.title')}</h1>
+		<p class="page-subtitle">{t('blog.subtitle')}</p>
+	</section>
+	<section class="container">
+		{posts.length > 0
+			? <div class="list">{posts.map((post) => <PostCard post={post} lang={lang} />)}</div>
+			: <p class="empty card">{t('blog.empty')}</p>}
+	</section>
+</BaseLayout>
+
+<style>
+	.list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+		gap: 1.25rem;
+	}
+
+	.empty {
+		padding: 2rem;
+		text-align: center;
+		color: var(--text-faint);
+	}
+</style>

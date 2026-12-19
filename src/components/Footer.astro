@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year: number = new Date().getFullYear();
+---
+<footer class="site-footer">
+	<div class="rainbow-bar"></div>
+	<div class="container footer-inner">
+		<div class="footer-brand">
+			<a href={localizePath('/', lang)} class="footer-name">🐺 {site.name}</a>
+			<p class="footer-note">© {year} {site.name} · {t('footer.made')}</p>
+		</div>
+		<div class="footer-links">
+			<a class="footer-icon" href={site.github} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+				<Icon name="github" size="20" />
+			</a>
+			<a class="footer-icon" href={`mailto:${site.email}`} aria-label={site.email} title={site.email}>
+				<Icon name="mail" size="20" />
+			</a>
+			<a class="footer-icon" href="#top" aria-label={t('footer.top')} title={t('footer.top')}>
+				<Icon name="arrow-up" size="20" />
+			</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: 4rem;
+	}
+
+	.rainbow-bar {
+		height: 3px;
+		border-radius: 0;
+		opacity: 0.85;
+	}
+
+	.footer-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+		padding-block: 2rem 2.5rem;
+	}
+
+	.footer-name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.1rem;
+		border-radius: var(--radius-xs);
+	}
+
+	.footer-name:hover {
+		color: var(--accent);
+	}
+
+	.footer-note {
+		color: var(--text-faint);
+		font-size: 0.92rem;
+		margin-top: 0.2rem;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.footer-icon {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 14px;
+		border: 1px solid var(--border);
+		background: var(--surface);
+		color: var(--text-muted);
+		transition: color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+	}
+
+	.footer-icon:hover {
+		color: var(--text);
+		border-color: var(--accent);
+		transform: translateY(-2px);
+	}
+
+	.footer-icon:active {
+		transform: scale(0.92);
+	}
+</style>

@@ -1,0 +1,521 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { getFeaturedProjects, getPosts } from '../lib/content';
+import { site } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = await getFeaturedProjects();
+const [lead, ...rest] = featured;
+const posts = (await getPosts(lang)).slice(0, 3);
+
+const bits = [
+	{ emoji: '🖥️', title: t('home.bits.desktop.title'), text: t('home.bits.desktop.text'), wide: true },
+	{ emoji: '🎮', title: t('home.bits.games.title'), text: t('home.bits.games.text') },
+	{ emoji: '🐾', title: t('home.bits.fandom.title'), text: t('home.bits.fandom.text') },
+	{ emoji: '🍔', title: t('home.bits.fuel.title'), text: t('home.bits.fuel.text') },
+	{ emoji: '✨', title: t('home.bits.future.title'), text: t('home.bits.future.text') },
+];
+---
+<BaseLayout lang={lang}>
+	<section class="hero container">
+		<div class="hero-text">
+			<p class="hero-eyebrow"><span class="wave" aria-hidden="true">👋</span> {t('home.hi')}</p>
+			<h1 class="hero-title">
+				{t('home.iam')} <span class="rainbow-text">RainbowWolfer</span>
+			</h1>
+			<p class="hero-lead">{t('home.lead')}</p>
+			<ul class="hero-tags">
+				<li class="chip">{t('home.pronouns')}</li>
+				<li class="chip">🐺 {t('home.species')}</li>
+				<li class="chip">🏳️‍🌈 {t('home.pride')}</li>
+				<li class="chip">💻 C# · WPF</li>
+			</ul>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href={localizePath('/projects/', lang)}>
+					{t('home.cta.projects')} <Icon name="arrow-right" />
+				</a>
+				<a class="btn" href={site.github} target="_blank" rel="noopener">
+					<Icon name="github" /> {t('home.cta.github')}
+				</a>
+				<a class="btn btn-ghost" href={`mailto:${site.email}`} aria-label={site.email}>
+					<Icon name="mail" />
+				</a>
+			</div>
+		</div>
+
+		<div class="hero-art">
+			<div class="avatar-ring">
+				<button class="avatar" type="button" data-burst aria-label={t('home.petLabel')}>
+					<img src={site.avatar} alt="" width="460" height="460" />
+				</button>
+			</div>
+			<span class="avatar-hint" aria-hidden="true">{t('home.pet')} ↑</span>
+		</div>
+	</section>
+
+	{lead && (
+		<section class="container now">
+			<div class="now-card card">
+				<span class="now-label"><span class="pulse" aria-hidden="true"></span>{t('home.now.label')}</span>
+				<p class="now-text">{t('home.now.text')}</p>
+				<a class="text-link" href={localizePath(`/projects/${lead.id}/`, lang)}>
+					{t('home.now.link')} <Icon name="arrow-right" />
+				</a>
+			</div>
+		</section>
+	)}
+
+	<section class="section container" aria-labelledby="featured-title">
+		<div class="section-head">
+			<div>
+				<h2 class="section-title" id="featured-title">{t('home.featured.title')}</h2>
+				<p class="section-subtitle">{t('home.featured.subtitle')}</p>
+			</div>
+			<a class="text-link" href={localizePath('/projects/', lang)}>{t('home.featured.all')} <Icon name="arrow-right" /></a>
+		</div>
+		<div class="featured-grid">
+			{lead && <ProjectCard project={lead} lang={lang} large eager />}
+			{rest.map((p) => <ProjectCard project={p} lang={lang} />)}
+		</div>
+	</section>
+
+	<section class="section container" aria-labelledby="bits-title">
+		<div class="section-head">
+			<h2 class="section-title" id="bits-title">{t('home.bits.title')}</h2>
+		</div>
+		<ul class="bento">
+			{bits.map((bit) => (
+				<li class:list={['bit', 'card', { wide: bit.wide }]}>
+					<span class="bit-emoji" aria-hidden="true">{bit.emoji}</span>
+					<h3 class="bit-title">{bit.title}</h3>
+					<p class="bit-text">{bit.text}</p>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="section container" aria-labelledby="posts-title">
+		<div class="section-head">
+			<h2 class="section-title" id="posts-title">{t('home.posts.title')}</h2>
+			{posts.length > 0 && <a class="text-link" href={localizePath('/blog/', lang)}>{t('home.posts.all')} <Icon name="arrow-right" /></a>}
+		</div>
+		{posts.length > 0
+			? <div class="posts-grid">{posts.map((post) => <PostCard post={post} lang={lang} />)}</div>
+			: <p class="empty">{t('home.posts.empty')}</p>}
+	</section>
+
+	<section class="section container">
+		<div class="contact card">
+			<span class="contact-emoji" aria-hidden="true">💌</span>
+			<h2 class="section-title">{t('home.contact.title')}</h2>
+			<p class="contact-text">{t('home.contact.text')}</p>
+			<div class="contact-actions">
+				<a class="btn btn-primary" href={`mailto:${site.email}`}><Icon name="mail" /> {t('home.contact.email')}</a>
+				<a class="btn" href={site.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+			</div>
+			<p class="contact-mail">{site.email}</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	const EMOJIS: string[] = ['🐾', '💜', '🌈', '✨', '🐺', '💖', '⭐'];
+	const reduceMotion: boolean = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	document.querySelectorAll<HTMLButtonElement>('[data-burst]').forEach((button) => {
+		button.addEventListener('click', () => {
+			button.classList.remove('boop');
+			void button.offsetWidth;
+			button.classList.add('boop');
+			if (reduceMotion) {
+				return;
+			}
+			const rect: DOMRect = button.getBoundingClientRect();
+			const cx: number = rect.left + rect.width / 2;
+			const cy: number = rect.top + rect.height / 2;
+			for (let i = 0; i < 14; i++) {
+				const el: HTMLSpanElement = document.createElement('span');
+				el.className = 'burst';
+				el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)] ?? '🐾';
+				const angle: number = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+				const dist: number = rect.width * (0.55 + Math.random() * 0.45);
+				el.style.left = `${cx}px`;
+				el.style.top = `${cy}px`;
+				el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+				el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+				el.style.setProperty('--rot', `${Math.random() * 120 - 60}deg`);
+				document.body.appendChild(el);
+				el.addEventListener('animationend', () => el.remove());
+			}
+		});
+	});
+</script>
+
+<style>
+	/* ---------- Hero ---------- */
+	.hero {
+		display: grid;
+		grid-template-columns: 1.25fr 1fr;
+		align-items: center;
+		gap: clamp(2rem, 5vw, 4rem);
+		padding-top: clamp(3rem, 9vw, 6.5rem);
+		padding-bottom: clamp(2rem, 5vw, 3rem);
+	}
+
+	.hero-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.25rem;
+		color: var(--text-muted);
+	}
+
+	.wave {
+		display: inline-block;
+		transform-origin: 70% 70%;
+		animation: wave 2.4s ease-in-out infinite;
+	}
+
+	@keyframes wave {
+		0%, 60%, 100% { transform: rotate(0); }
+		10%, 30% { transform: rotate(16deg); }
+		20%, 40% { transform: rotate(-8deg); }
+	}
+
+	.hero-title {
+		font-size: clamp(2.6rem, 7.5vw, 4.6rem);
+		font-weight: 700;
+		line-height: 1.05;
+		margin-top: 0.4rem;
+	}
+
+	.hero-title .rainbow-text {
+		display: inline-block;
+	}
+
+	.hero-lead {
+		margin-top: 1.25rem;
+		font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+		color: var(--text-muted);
+		max-width: 34em;
+	}
+
+	.hero-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.4rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	.hero-actions .btn-ghost {
+		width: 46px;
+		padding: 0;
+	}
+
+	.hero-art {
+		position: relative;
+		justify-self: center;
+		display: grid;
+		justify-items: center;
+		gap: 0.9rem;
+	}
+
+	.avatar-ring {
+		position: relative;
+		isolation: isolate;
+		width: clamp(220px, 30vw, 340px);
+		aspect-ratio: 1;
+		padding: 6px;
+	}
+
+	/* Spinning rainbow rim + soft glow; the avatar itself stays still. */
+	.avatar-ring::before,
+	.avatar-ring::after {
+		content: '';
+		position: absolute;
+		border-radius: 50%;
+		background: conic-gradient(from 0deg, #ff6b9a, #ffa65c, #ffe066, #5ef0a8, #5cc8ff, #a98bff, #ff6b9a);
+		animation: spin 14s linear infinite;
+		z-index: -1;
+	}
+
+	.avatar-ring::before {
+		inset: -14px;
+		filter: blur(36px);
+		opacity: 0.45;
+	}
+
+	.avatar-ring::after {
+		inset: 0;
+	}
+
+	@keyframes spin {
+		to { transform: rotate(360deg); }
+	}
+
+	.avatar {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		overflow: hidden;
+		clip-path: circle(50%);
+		background: var(--surface);
+		border: 5px solid var(--bg);
+		transition: transform 0.25s var(--ease-bounce);
+	}
+
+	.avatar img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 50%;
+	}
+
+	.avatar:hover {
+		transform: scale(1.03);
+	}
+
+	.avatar:active {
+		transform: scale(0.96);
+	}
+
+	.avatar:global(.boop) img {
+		animation: boop 0.5s var(--ease-bounce);
+	}
+
+	@keyframes boop {
+		0% { transform: scale(1); }
+		35% { transform: scale(0.88) rotate(-6deg); }
+		70% { transform: scale(1.06) rotate(3deg); }
+		100% { transform: scale(1); }
+	}
+
+	.avatar-hint {
+		font-family: var(--font-display);
+		font-size: 0.95rem;
+		color: var(--text-faint);
+		transform: rotate(-3deg);
+	}
+
+	:global(.burst) {
+		position: fixed;
+		z-index: 40;
+		pointer-events: none;
+		font-size: 1.5rem;
+		translate: -50% -50%;
+		animation: burst 0.9s var(--ease) forwards;
+	}
+
+	@keyframes burst {
+		0% { transform: translate(0, 0) scale(0.4) rotate(0); opacity: 1; }
+		70% { opacity: 1; }
+		100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+	}
+
+	/* ---------- Now ---------- */
+	.now-card {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
+		padding: 1rem 1.4rem;
+	}
+
+	.now-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.15rem 0.75rem;
+		border-radius: var(--radius-pill);
+		background: color-mix(in srgb, var(--ok) 14%, transparent);
+		color: var(--ok);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 0.9rem;
+	}
+
+	.pulse {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: currentColor;
+		box-shadow: 0 0 0 0 currentColor;
+		animation: pulse 2s infinite;
+	}
+
+	@keyframes pulse {
+		0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); }
+		70% { box-shadow: 0 0 0 8px transparent; }
+		100% { box-shadow: 0 0 0 0 transparent; }
+	}
+
+	.now-text {
+		flex: 1 1 22rem;
+		color: var(--text-muted);
+	}
+
+	/* ---------- Featured ---------- */
+	.featured-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: 1.5rem;
+	}
+
+	.featured-grid > :global(.large) {
+		grid-column: 1 / -1;
+	}
+
+	/* ---------- Bento ---------- */
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.25rem;
+	}
+
+	.bit {
+		padding: 1.5rem;
+		transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+	}
+
+	.bit:hover {
+		transform: translateY(-3px);
+		border-color: var(--border-strong);
+	}
+
+	.bit:hover .bit-emoji {
+		transform: scale(1.15) rotate(-8deg);
+	}
+
+	.bit.wide {
+		grid-column: span 2;
+	}
+
+	.bit-emoji {
+		display: inline-grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border-radius: 16px;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		font-size: 1.6rem;
+		transition: transform 0.35s var(--ease-bounce);
+	}
+
+	.bit-title {
+		font-size: 1.25rem;
+		margin-top: 1rem;
+	}
+
+	.bit-text {
+		color: var(--text-muted);
+		margin-top: 0.35rem;
+	}
+
+	/* ---------- Posts ---------- */
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+		gap: 1.25rem;
+	}
+
+	.empty {
+		color: var(--text-faint);
+	}
+
+	/* ---------- Contact ---------- */
+	.contact {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		gap: 0.75rem;
+		padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+		overflow: hidden;
+		background:
+			radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+			var(--surface);
+	}
+
+	.contact-emoji {
+		font-size: 2.6rem;
+	}
+
+	.contact-text {
+		color: var(--text-muted);
+		max-width: 40ch;
+	}
+
+	.contact-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 0.75rem;
+	}
+
+	.contact-mail {
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		color: var(--text-faint);
+		user-select: all;
+		margin-top: 0.25rem;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 859.98px) {
+		.hero {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+
+		.hero-art {
+			grid-row: 1;
+		}
+
+		.hero-lead {
+			margin-inline: auto;
+		}
+
+		.hero-tags,
+		.hero-actions {
+			justify-content: center;
+		}
+
+		.avatar-hint {
+			display: none;
+		}
+
+		.bento {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 559.98px) {
+		.bento {
+			grid-template-columns: 1fr;
+		}
+
+		.bit.wide {
+			grid-column: auto;
+		}
+	}
+</style>

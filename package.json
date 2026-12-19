@@ -1,0 +1,22 @@
+{
+	"name": "rainbowwolfer-site",
+	"type": "module",
+	"version": "2.0.0",
+	"private": true,
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro check && astro build",
+		"preview": "astro preview",
+		"astro": "astro"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "^3.7.8",
+		"@fontsource-variable/fredoka": "^5.3.1",
+		"@fontsource-variable/nunito": "^5.3.1",
+		"astro": "^7.5.2"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"typescript": "^6.0.3"
+	}
+}

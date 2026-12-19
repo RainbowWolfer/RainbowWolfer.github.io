@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { formatDate, localizePath, useTranslations, type Lang } from '../i18n/ui';
+import { postSlug, type Post } from '../lib/content';
+
+interface Props {
+	post: Post;
+	lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const href: string = localizePath(`/blog/${postSlug(post)}/`, lang);
+---
+<a class="post card card-link" href={href}>
+	<time class="post-date" datetime={post.data.pubDate.toISOString()}>
+		<Icon name="calendar" size="15" />
+		{formatDate(post.data.pubDate, lang)}
+	</time>
+	<h3 class="post-title">{post.data.title}</h3>
+	<p class="post-desc">{post.data.description}</p>
+	{post.data.tags.length > 0 && (
+		<ul class="chip-list">
+			{post.data.tags.map((tag) => <li class="chip">#{tag}</li>)}
+		</ul>
+	)}
+	<span class="post-more">{t('blog.readMore')} <Icon name="arrow-right" /></span>
+</a>
+
+<style>
+	.post {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding: 1.4rem 1.5rem;
+	}
+
+	.post-date {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--text-faint);
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.post-title {
+		font-size: 1.3rem;
+	}
+
+	.post-desc {
+		color: var(--text-muted);
+	}
+
+	.post-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-top: auto;
+		padding-top: 0.2rem;
+		color: var(--accent);
+		font-family: var(--font-display);
+		font-weight: 600;
+		transition: gap 0.2s var(--ease);
+	}
+
+	.post:hover .post-more {
+		gap: 0.6rem;
+	}
+</style>

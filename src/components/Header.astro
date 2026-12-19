@@ -1,0 +1,321 @@
+---
+import Icon from './Icon.astro';
+import { localizePath, stripLocale, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+	altPath: string;
+}
+
+const { lang, altPath } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'en' ? 'zh' : 'en';
+
+const current: string = stripLocale(Astro.url.pathname).replace(/\/$/, '') || '/';
+
+const items = [
+	{ path: '/', label: t('nav.home') },
+	{ path: '/projects/', label: t('nav.projects') },
+	{ path: '/blog/', label: t('nav.blog') },
+	{ path: '/about/', label: t('nav.about') },
+].map((item) => {
+	const base: string = item.path.replace(/\/$/, '') || '/';
+	const active: boolean = base === '/' ? current === '/' : current === base || current.startsWith(`${base}/`);
+	return { ...item, href: localizePath(item.path, lang), active };
+});
+---
+<a class="skip-link" href="#main">{t('nav.skip')}</a>
+<header class="site-header" data-header>
+	<div class="container header-inner">
+		<a class="brand" href={localizePath('/', lang)} aria-label={site.name}>
+			<span class="brand-mark" aria-hidden="true">🐺</span>
+			<span class="brand-name">Rainbow<span class="rainbow-text">Wolfer</span></span>
+		</a>
+
+		<nav class="nav" id="site-nav" aria-label="Main" data-nav>
+			<ul class="nav-list">
+				{items.map((item) => (
+					<li>
+						<a class:list={['nav-link', { active: item.active }]} href={item.href} aria-current={item.active ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+
+		<div class="header-actions">
+			<a class="icon-btn lang-btn" href={altPath} hreflang={otherLang === 'zh' ? 'zh-CN' : 'en'} lang={otherLang === 'zh' ? 'zh-CN' : 'en'} title={t('nav.switchLangLabel')} aria-label={t('nav.switchLangLabel')}>
+				<Icon name="languages" size="18" />
+				<span>{t('nav.switchLang')}</span>
+			</a>
+			<button class="icon-btn" type="button" data-theme-toggle title={t('theme.toggle')} aria-label={t('theme.toggle')}>
+				<Icon name="moon" size="19" class="icon-moon" />
+				<Icon name="sun" size="19" class="icon-sun" />
+			</button>
+			<button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label={t('nav.menu')}>
+				<Icon name="menu" size="20" class="icon-open" />
+				<Icon name="close" size="20" class="icon-close" />
+			</button>
+		</div>
+	</div>
+</header>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-header]');
+	const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+	const setMenu = (open: boolean): void => {
+		header?.toggleAttribute('data-open', open);
+		menuButton?.setAttribute('aria-expanded', String(open));
+	};
+
+	menuButton?.addEventListener('click', () => setMenu(!header?.hasAttribute('data-open')));
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			setMenu(false);
+		}
+	});
+	window.matchMedia('(min-width: 760px)').addEventListener('change', () => setMenu(false));
+
+	themeButton?.addEventListener('click', () => {
+		const root = document.documentElement;
+		const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+		root.dataset.theme = next;
+		try {
+			localStorage.setItem('theme', next);
+		} catch {
+			/* storage may be unavailable */
+		}
+	});
+
+	const onScroll = (): void => {
+		header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+	};
+	onScroll();
+	window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+	.skip-link {
+		position: fixed;
+		top: 10px;
+		left: 10px;
+		z-index: 100;
+		padding: 0.5rem 1rem;
+		border-radius: var(--radius-pill);
+		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 700;
+		transform: translateY(-150%);
+		transition: transform 0.2s var(--ease);
+	}
+
+	.skip-link:focus-visible {
+		transform: none;
+	}
+
+	.site-header {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 50;
+		height: var(--header-h);
+		border-bottom: 1px solid transparent;
+		transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), backdrop-filter 0.25s var(--ease);
+	}
+
+	.site-header[data-scrolled],
+	.site-header[data-open] {
+		background: color-mix(in srgb, var(--bg) 90%, transparent);
+		backdrop-filter: blur(20px) saturate(1.4);
+		-webkit-backdrop-filter: blur(16px) saturate(1.4);
+		border-bottom-color: var(--border);
+	}
+
+	.header-inner {
+		height: 100%;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.2rem;
+		border-radius: var(--radius-sm);
+		padding: 0.25rem 0.4rem 0.25rem 0.2rem;
+		margin-left: -0.2rem;
+		transition: transform 0.2s var(--ease);
+	}
+
+	.brand:hover .brand-mark {
+		transform: rotate(-12deg) scale(1.12);
+	}
+
+	.brand:active {
+		transform: scale(0.97);
+	}
+
+	.brand-mark {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 12px;
+		background: var(--surface-2);
+		border: 1px solid var(--border-strong);
+		font-size: 1.2rem;
+		transition: transform 0.3s var(--ease-bounce);
+	}
+
+	.nav {
+		margin-left: auto;
+	}
+
+	.nav-list {
+		display: flex;
+		gap: 0.25rem;
+	}
+
+	.nav-link {
+		position: relative;
+		display: block;
+		padding: 0.5rem 0.9rem;
+		border-radius: var(--radius-pill);
+		color: var(--text-muted);
+		font-family: var(--font-display);
+		font-weight: 600;
+		transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+	}
+
+	.nav-link:hover {
+		color: var(--text);
+		background: var(--accent-soft);
+	}
+
+	.nav-link:active {
+		transform: scale(0.97);
+	}
+
+	.nav-link.active {
+		color: var(--text);
+		background: var(--surface-2);
+		box-shadow: inset 0 0 0 1px var(--border-strong);
+	}
+
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.icon-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35rem;
+		min-width: 40px;
+		height: 40px;
+		padding: 0 0.6rem;
+		border-radius: var(--radius-pill);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		color: var(--text-muted);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		flex-shrink: 0;
+		transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.12s var(--ease);
+	}
+
+	.icon-btn:hover {
+		color: var(--text);
+		border-color: var(--accent);
+		background: var(--surface-hover);
+	}
+
+	.icon-btn:active {
+		transform: scale(0.92);
+	}
+
+	.icon-btn :global(.icon-sun),
+	.icon-btn :global(.icon-close) {
+		display: none;
+	}
+
+	:global(:root[data-theme='light']) .icon-btn :global(.icon-sun) {
+		display: block;
+	}
+
+	:global(:root[data-theme='light']) .icon-btn :global(.icon-moon) {
+		display: none;
+	}
+
+	.menu-btn {
+		display: none;
+	}
+
+	@media (max-width: 759.98px) {
+		.menu-btn {
+			display: inline-flex;
+		}
+
+		.header-actions {
+			margin-left: auto;
+		}
+
+		.nav {
+			position: fixed;
+			inset: var(--header-h) 0 auto;
+			margin: 0;
+			padding: 0.75rem var(--gutter) 1.25rem;
+			background: var(--bg);
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			border-bottom: 1px solid var(--border);
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(-8px);
+			transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
+		}
+
+		.site-header[data-open] .nav {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition-delay: 0s;
+		}
+
+		.nav-list {
+			flex-direction: column;
+			gap: 0.3rem;
+		}
+
+		.nav-link {
+			padding: 0.8rem 1rem;
+			border-radius: var(--radius-sm);
+			font-size: 1.1rem;
+		}
+
+		.site-header[data-open] .menu-btn :global(.icon-open) {
+			display: none;
+		}
+
+		.site-header[data-open] .menu-btn :global(.icon-close) {
+			display: block;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.brand-name {
+			display: none;
+		}
+	}
+</style>

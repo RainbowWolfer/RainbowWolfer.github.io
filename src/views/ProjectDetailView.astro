@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from '../components/Cover.astro';
+import Icon from '../components/Icon.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { localizePath, pick, useTranslations, type Lang } from '../i18n/ui';
+import { projectYears, type Project } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, description, highlights, stack, repo, links, gallery, kind, status, accent, emoji, cover } = project.data;
+const hasBody: boolean = Boolean(description || highlights);
+---
+<BaseLayout lang={lang} title={title} description={pick(summary, lang)}>
+	<article class="container detail" style={`--detail-accent: ${accent}`}>
+		<a class="text-link back" href={localizePath('/projects/', lang)}><Icon name="arrow-left" /> {t('projects.back')}</a>
+
+		<header class="detail-head">
+			<span class="detail-emoji" aria-hidden="true">{emoji}</span>
+			<div>
+				<p class="detail-meta">
+					{projectYears(project, t('projects.present'))} · {t(`kind.${kind}`)}
+					<StatusBadge status={status} lang={lang} />
+				</p>
+				<h1 class="page-title">{title}</h1>
+			</div>
+		</header>
+
+		<p class="detail-summary">{pick(summary, lang)}</p>
+
+		<div class="detail-actions">
+			{links.map((link, i) => (
+				<a class:list={['btn', { 'btn-primary': i === 0 }]} href={link.url} target="_blank" rel="noopener">
+					<Icon name={link.icon} /> {pick(link.label, lang)}
+				</a>
+			))}
+			{repo && (
+				<a class:list={['btn', { 'btn-primary': links.length === 0 }]} href={repo} target="_blank" rel="noopener">
+					<Icon name="github" /> {t('projects.source')}
+				</a>
+			)}
+		</div>
+
+		{cover && (
+			<div class="detail-cover card">
+				<Cover project={project} lang={lang} eager sizes="(min-width: 1120px) 1120px, 100vw" />
+			</div>
+		)}
+
+		<div class:list={['detail-grid', { solo: !hasBody }]}>
+			{hasBody && (
+				<div class="detail-main">
+					{description && <p class="detail-desc">{pick(description, lang)}</p>}
+					{highlights && (
+						<section>
+							<h2 class="detail-h2">{t('projects.highlights')}</h2>
+							<ul class="highlights">
+								{pick(highlights, lang).map((h) => <li>{h}</li>)}
+							</ul>
+						</section>
+					)}
+				</div>
+			)}
+			<aside class="detail-side card">
+				<h2 class="side-title">{t('projects.stack')}</h2>
+				<ul class="chip-list">
+					{stack.map((s) => <li class="chip">{s}</li>)}
+				</ul>
+			</aside>
+		</div>
+
+		{gallery.length > 0 && (
+			<section class="gallery-section">
+				<h2 class="detail-h2">{t('projects.gallery')}</h2>
+				<div class="gallery">
+					{gallery.map((shot) => (
+						<figure class="shot card">
+							<a href={shot.src.src} target="_blank" rel="noopener" aria-label={`${t('projects.openImage')}: ${pick(shot.caption, lang)}`}>
+								<Image src={shot.src} alt={pick(shot.caption, lang)} widths={[640, 1000, 1400]} sizes="(min-width: 1120px) 1120px, 100vw" loading="lazy" />
+							</a>
+							<figcaption>{pick(shot.caption, lang)}</figcaption>
+						</figure>
+					))}
+				</div>
+			</section>
+		)}
+	</article>
+</BaseLayout>
+
+<style>
+	.detail {
+		padding-top: clamp(1.75rem, 5vw, 3rem);
+	}
+
+	.back {
+		margin-bottom: 1.75rem;
+	}
+
+	.detail-head {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+
+	.detail-emoji {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: clamp(64px, 12vw, 84px);
+		aspect-ratio: 1;
+		border-radius: 24px;
+		background: color-mix(in srgb, var(--detail-accent) 18%, var(--surface-2));
+		border: 1px solid var(--border-strong);
+		font-size: clamp(2rem, 6vw, 2.6rem);
+		box-shadow: 0 20px 50px -24px var(--detail-accent);
+	}
+
+	.detail-meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		color: var(--text-faint);
+		font-weight: 700;
+		margin-bottom: 0.3rem;
+	}
+
+	.detail-summary {
+		margin-top: 1.4rem;
+		font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+		color: var(--text-muted);
+		max-width: 60ch;
+	}
+
+	.detail-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+
+	.detail-cover {
+		margin-top: 2.5rem;
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+	}
+
+	.detail-cover :global(.cover) {
+		aspect-ratio: auto;
+	}
+
+	.detail-grid {
+		display: grid;
+		grid-template-columns: 1fr 300px;
+		gap: 2rem;
+		align-items: start;
+		margin-top: 3rem;
+	}
+
+	.detail-grid.solo {
+		grid-template-columns: minmax(0, 420px);
+		margin-top: 2.5rem;
+	}
+
+	.detail-grid.solo .detail-side {
+		position: static;
+	}
+
+	.detail-desc {
+		font-size: 1.1rem;
+		color: var(--text-muted);
+		margin-bottom: 2rem;
+	}
+
+	.detail-h2 {
+		font-size: 1.6rem;
+		margin-bottom: 1.1rem;
+	}
+
+	.highlights {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.highlights li {
+		position: relative;
+		padding: 0.9rem 1.1rem 0.9rem 3rem;
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--text-muted);
+	}
+
+	.highlights li::before {
+		content: '✦';
+		position: absolute;
+		left: 1.1rem;
+		top: 0.85rem;
+		color: var(--detail-accent);
+		font-size: 1.05rem;
+	}
+
+	.detail-side {
+		position: sticky;
+		top: calc(var(--header-h) + 1.5rem);
+		padding: 1.4rem;
+	}
+
+	.side-title {
+		font-size: 1.1rem;
+		margin-bottom: 0.9rem;
+	}
+
+	.gallery-section {
+		margin-top: 3.5rem;
+	}
+
+	.gallery {
+		display: grid;
+		gap: 1.75rem;
+	}
+
+	.shot {
+		overflow: hidden;
+	}
+
+	.shot a {
+		display: block;
+		overflow: hidden;
+		border-radius: 0;
+	}
+
+	.shot img {
+		width: 100%;
+		transition: transform 0.5s var(--ease);
+	}
+
+	.shot a:hover img {
+		transform: scale(1.015);
+	}
+
+	.shot figcaption {
+		padding: 0.9rem 1.2rem;
+		color: var(--text-muted);
+		border-top: 1px solid var(--border);
+	}
+
+	@media (max-width: 859.98px) {
+		.detail-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.detail-side {
+			position: static;
+			grid-row: 1;
+		}
+	}
+</style>

@@ -1,0 +1,152 @@
+---
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+import { localizePath, pick, useTranslations, type Lang } from '../i18n/ui';
+import { projectYears, type Project } from '../lib/content';
+
+interface Props {
+	project: Project;
+	lang: Lang;
+	large?: boolean;
+	eager?: boolean;
+}
+
+const { project, lang, large = false, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, stack, kind, accent, status } = project.data;
+const href: string = localizePath(`/projects/${project.id}/`, lang);
+---
+<a class:list={['pcard', 'card', 'card-link', { large }]} href={href} style={`--card-accent: ${accent}`}>
+	<Cover
+		project={project}
+		lang={lang}
+		eager={eager}
+		class="pcard-cover"
+		sizes={large ? '(min-width: 1120px) 1120px, 100vw' : '(min-width: 1120px) 560px, (min-width: 760px) 50vw, 100vw'}
+	/>
+	<div class="pcard-body">
+		<div class="pcard-meta">
+			<span>{projectYears(project, t('projects.present'))}</span>
+			<span aria-hidden="true">·</span>
+			<span>{t(`kind.${kind}`)}</span>
+			<StatusBadge status={status} lang={lang} />
+		</div>
+		<h3 class="pcard-title">{title}</h3>
+		<p class="pcard-summary">{pick(summary, lang)}</p>
+		<ul class="chip-list">
+			{stack.map((s) => <li class="chip">{s}</li>)}
+		</ul>
+		<span class="pcard-more">{t('projects.details')} <Icon name="arrow-right" /></span>
+	</div>
+</a>
+
+<style>
+	.pcard {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.pcard::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(120% 60% at 0% 100%, color-mix(in srgb, var(--card-accent) 16%, transparent), transparent 60%);
+		opacity: 0;
+		transition: opacity 0.3s var(--ease);
+		z-index: -1;
+	}
+
+	.pcard:hover::after {
+		opacity: 1;
+	}
+
+	.pcard:hover :global(.cover-img) {
+		transform: scale(1.03);
+	}
+
+	.pcard:hover :global(.cover-emoji) {
+		transform: scale(1.12) rotate(-6deg);
+	}
+
+	.pcard :global(.pcard-cover) {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.pcard-body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		padding: 1.35rem 1.5rem 1.5rem;
+		flex: 1;
+	}
+
+	.pcard-meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		color: var(--text-faint);
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.pcard-meta :global(.status) {
+		margin-left: auto;
+	}
+
+	.pcard-title {
+		font-size: 1.45rem;
+	}
+
+	.pcard-summary {
+		color: var(--text-muted);
+	}
+
+	.pcard-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-top: auto;
+		padding-top: 0.3rem;
+		color: var(--accent);
+		font-family: var(--font-display);
+		font-weight: 600;
+		transition: gap 0.2s var(--ease);
+	}
+
+	.pcard:hover .pcard-more {
+		gap: 0.6rem;
+	}
+
+	@media (min-width: 900px) {
+		.pcard.large {
+			display: grid;
+			grid-template-columns: 1.45fr 1fr;
+		}
+
+		.pcard.large :global(.pcard-cover) {
+			aspect-ratio: auto;
+			min-height: 100%;
+			border-bottom: 0;
+			border-right: 1px solid var(--border);
+		}
+
+		.pcard.large .pcard-body {
+			padding: 2rem;
+			justify-content: center;
+		}
+
+		.pcard.large .pcard-title {
+			font-size: 2rem;
+		}
+
+		.pcard.large .pcard-summary {
+			font-size: 1.1rem;
+		}
+	}
+</style>

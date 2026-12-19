@@ -1,0 +1,56 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import type { Project } from '../lib/content';
+
+interface Props {
+	status: Project['data']['status'];
+	lang: Lang;
+	showHint?: boolean;
+}
+
+const { status, lang, showHint = false } = Astro.props;
+const t = useTranslations(lang);
+
+const icons: Record<Props['status'], IconName> = {
+	active: 'activity',
+	archived: 'archive',
+	private: 'lock',
+};
+---
+<span class:list={['status', `status-${status}`]} title={t(`status.${status}.hint`)}>
+	<Icon name={icons[status]} size="14" />
+	<span>{t(`status.${status}`)}</span>
+	{showHint && <span class="status-hint">· {t(`status.${status}.hint`)}</span>}
+</span>
+
+<style>
+	.status {
+		--status-color: var(--muted-status);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.15rem 0.6rem;
+		border-radius: var(--radius-pill);
+		border: 1px solid color-mix(in srgb, var(--status-color) 40%, transparent);
+		background: color-mix(in srgb, var(--status-color) 12%, transparent);
+		color: var(--status-color);
+		font-size: 0.8rem;
+		font-weight: 700;
+		line-height: 1.6;
+		white-space: nowrap;
+	}
+
+	.status-active {
+		--status-color: var(--ok);
+	}
+
+	.status-private {
+		--status-color: var(--warn);
+	}
+
+	.status-hint {
+		font-weight: 600;
+		opacity: 0.85;
+	}
+</style>

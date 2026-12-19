@@ -1,0 +1,12 @@
+---
+import BlogPostView from '../../views/BlogPostView.astro';
+import { postPaths } from '../../lib/paths';
+import type { Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+	return postPaths('en');
+}
+
+const { post } = Astro.props as { post: Post };
+---
+<BlogPostView lang="en" post={post} />

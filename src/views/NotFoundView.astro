@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} title={t('notFound.title')} hasTranslation={false}>
+	<section class="container lost">
+		<p class="code rainbow-text">404</p>
+		<p class="paws" aria-hidden="true">🐾 🐾 🐾</p>
+		<h1 class="page-title">{t('notFound.title')}</h1>
+		<p class="page-subtitle">{t('notFound.text')}</p>
+		<a class="btn btn-primary" href={localizePath('/', lang)}><Icon name="arrow-left" /> {t('notFound.home')}</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.lost {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		gap: 0.75rem;
+		padding-block: clamp(4rem, 12vw, 8rem);
+	}
+
+	.code {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(5rem, 20vw, 9rem);
+		line-height: 1;
+	}
+
+	.paws {
+		font-size: 1.5rem;
+		letter-spacing: 0.5rem;
+		opacity: 0.7;
+	}
+
+	.btn {
+		margin-top: 1.25rem;
+	}
+</style>
