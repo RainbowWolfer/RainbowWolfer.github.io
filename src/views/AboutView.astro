@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import BiChip from '../components/BiChip.astro';
 import BurstEffect from '../components/BurstEffect.astro';
+import AvatarCredit from '../components/AvatarCredit.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { site } from '../lib/site';
 
@@ -49,6 +50,7 @@ const dreams = [
 				<li class="chip">🍔 🍕 🍜 🦆 🥟 🍲</li>
 				<BiChip lang={lang} />
 			</ul>
+			<AvatarCredit lang={lang} />
 		</div>
 
 		<aside class="contact card">

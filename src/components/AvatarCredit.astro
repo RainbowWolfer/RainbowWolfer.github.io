@@ -1,0 +1,41 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+	class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const t = useTranslations(lang);
+---
+<p class:list={['avatar-credit', className]}>
+	<span aria-hidden="true">🐾</span>
+	{t('vrc.credit.before')}<a href={site.vrchatAvatarCredit.url} target="_blank" rel="noopener">{site.vrchatAvatarCredit.author}</a>{t('vrc.credit.after')}
+</p>
+
+<style>
+	.avatar-credit {
+		color: var(--text-faint);
+		font-size: 0.92rem;
+		line-height: 1.6;
+	}
+
+	.avatar-credit a {
+		color: var(--accent);
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 3px;
+		transition: color 0.18s var(--ease);
+	}
+
+	.avatar-credit a:hover {
+		color: var(--accent-2);
+	}
+
+	.avatar-credit a:active {
+		opacity: 0.75;
+	}
+</style>
