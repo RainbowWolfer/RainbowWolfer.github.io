@@ -31,10 +31,12 @@ const projects = defineCollection({
 		highlights: localizedList.optional(),
 		stack: z.array(z.string()).default([]),
 		repo: z.string().optional(),
+		repoLabel: localized.optional(),
 		links: z.array(z.object({
 			label: localized,
 			url: z.string(),
-			icon: z.enum(['download', 'globe', 'star']).default('globe'),
+			icon: z.enum(['download', 'globe', 'star', 'github']).default('globe'),
+			primary: z.boolean().optional(),
 		})).default([]),
 		cover: image().optional(),
 		coverAlt: localized.optional(),

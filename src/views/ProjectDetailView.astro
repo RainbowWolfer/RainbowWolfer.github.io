@@ -14,8 +14,10 @@ interface Props {
 
 const { lang, project } = Astro.props;
 const t = useTranslations(lang);
-const { title, summary, description, highlights, stack, repo, links, gallery, kind, status, accent, emoji, cover } = project.data;
+const { title, summary, description, highlights, stack, repo, repoLabel, links, gallery, kind, status, accent, emoji, cover } = project.data;
 const hasBody: boolean = Boolean(description || highlights);
+const primaryLinks = links.filter((link, i) => link.primary ?? i === 0);
+const secondaryLinks = links.filter((link, i) => !(link.primary ?? i === 0));
 ---
 <BaseLayout lang={lang} title={title} description={pick(summary, lang)}>
 	<article class="container detail" style={`--detail-accent: ${accent}`}>
@@ -35,16 +37,21 @@ const hasBody: boolean = Boolean(description || highlights);
 		<p class="detail-summary">{pick(summary, lang)}</p>
 
 		<div class="detail-actions">
-			{links.map((link, i) => (
-				<a class:list={['btn', { 'btn-primary': i === 0 }]} href={link.url} target="_blank" rel="noopener">
+			{primaryLinks.map((link) => (
+				<a class="btn btn-primary" href={link.url} target="_blank" rel="noopener">
 					<Icon name={link.icon} /> {pick(link.label, lang)}
 				</a>
 			))}
 			{repo && (
 				<a class:list={['btn', { 'btn-primary': links.length === 0 }]} href={repo} target="_blank" rel="noopener">
-					<Icon name="github" /> {t('projects.source')}
+					<Icon name="github" /> {repoLabel ? pick(repoLabel, lang) : t('projects.source')}
 				</a>
 			)}
+			{secondaryLinks.map((link) => (
+				<a class="btn" href={link.url} target="_blank" rel="noopener">
+					<Icon name={link.icon} /> {pick(link.label, lang)}
+				</a>
+			))}
 		</div>
 
 		{cover && (
