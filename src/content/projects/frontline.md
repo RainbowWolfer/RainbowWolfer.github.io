@@ -4,7 +4,7 @@ year: 2020
 kind: game
 status: archived
 featured: true
-order: 4
+order: 5
 emoji: 🎯
 accent: '#ff8a5c'
 summary:

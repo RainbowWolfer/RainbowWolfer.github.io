@@ -8,8 +8,8 @@ order: 2
 emoji: 🖼️
 accent: '#3ad0c0'
 summary:
-  en: My first big desktop app — a UWP client for browsing a furry art archive, published on the Microsoft Store. It later grew into Yiff Browser.
-  zh: 我的第一个大型桌面应用 —— 一款浏览兽图档案站的 UWP 客户端，已上架 Microsoft Store，后来演化成了 Yiff Browser。
+  en: My first big desktop app — a UWP client for browsing a furry art archive. It was once on the Microsoft Store before being taken down, and later evolved into Yiff Browser.
+  zh: 我的第一个大型桌面应用 —— 一款浏览兽图档案站的 UWP 客户端。最早曾上架过 Microsoft Store，后来被下架便搁置了，之后演化成了 Yiff Browser。
 description:
   en: This is where I learned how much work goes into a "simple" browsing app — tabs, downloads, caching, settings and endless edge cases. Everything I learned here went straight into its successor.
   zh: 正是在这个项目里，我体会到一个“简单”的浏览应用背后有多少工作量：标签页、下载、缓存、设置，以及数不清的边界情况。这里学到的一切，都直接用在了它的续作上。
@@ -19,19 +19,15 @@ highlights:
     - Post viewer with a categorized tag sidebar and quick + / - tag filters.
     - Spot random discovery page with media type, rating and score filters.
     - Grouped batch download manager paired with a local library view.
-    - Published on the Microsoft Store as a native Windows UWP app.
+    - Originally shipped on the Microsoft Store as a native Windows UWP app (since retired).
   zh:
     - 自定义标签订阅与多标签浏览，方便管理常用搜索。
     - 作品详情页提供分类标签侧栏与快捷 + / - 标签筛选。
     - Spot 随机发现页，支持文件类型、分级与评分范围筛选。
     - 分组批量下载管理器，配合本地图库视图查看已保存内容。
-    - 作为原生 Windows UWP 应用上架 Microsoft Store。
+    - 早期曾作为原生 Windows UWP 应用上架 Microsoft Store（后来下架归档）。
 stack: [C#, UWP, XAML]
 repo: https://github.com/RainbowWolfer/E621-Browser-For-UWP
-links:
-  - label: { en: Microsoft Store, zh: Microsoft Store }
-    url: https://www.microsoft.com/store/apps/9P3751M5M4WJ
-    icon: globe
 cover: ../../assets/projects/e621-browser-uwp/following-grid.png
 coverAlt:
   en: E621 Browser for UWP showing custom tag subscription lists and an artwork grid

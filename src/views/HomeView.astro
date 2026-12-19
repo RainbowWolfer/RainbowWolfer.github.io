@@ -339,8 +339,14 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 	/* ---------- Featured ---------- */
 	.featured-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		grid-template-columns: repeat(2, 1fr);
 		gap: 1.5rem;
+	}
+
+	@media (max-width: 639.98px) {
+		.featured-grid {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.featured-grid > :global(.large) {

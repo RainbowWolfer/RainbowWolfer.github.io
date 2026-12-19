@@ -4,7 +4,7 @@ year: 2021
 kind: game
 status: archived
 featured: true
-order: 3
+order: 4
 emoji: 🏰
 accent: '#4fe39a'
 summary:
