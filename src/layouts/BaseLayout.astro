@@ -22,7 +22,7 @@ const { lang, title, description, altPath, hasTranslation = true, ogType = 'webs
 const t = useTranslations(lang);
 const otherLang: Lang = lang === 'en' ? 'zh' : 'en';
 
-const fullTitle: string = title ? `${title} · ${site.name}` : `${site.name} 🐺 ${t('meta.tagline')}`;
+const fullTitle: string = title ? `${title} · ${site.shortName}` : `${site.shortName} (${site.name}) 🐺 ${t('meta.tagline')}`;
 const desc: string = description ?? t('meta.description');
 const alternate: string = altPath ?? switchLangPath(Astro.url, otherLang);
 const canonical: URL = new URL(Astro.url.pathname, Astro.site);

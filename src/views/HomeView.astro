@@ -23,10 +23,10 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 	{ emoji: '🖥️', title: t('home.bits.desktop.title'), text: t('home.bits.desktop.text'), wide: true },
 	{ emoji: '🎮', title: t('home.bits.games.title'), text: t('home.bits.games.text') },
 	{ emoji: '🤖', title: t('home.bits.ai.title'), text: t('home.bits.ai.text') },
-	{ emoji: '🐹', title: t('home.bits.go.title'), text: t('home.bits.go.text') },
+	{ emoji: '🧩', title: t('home.bits.langs.title'), text: t('home.bits.langs.text') },
 	{ emoji: '🥽', title: t('home.bits.vrchat.title'), text: t('home.bits.vrchat.text'), link: { href: site.vrchat, label: t('home.bits.vrchat.link') } },
 	{ emoji: '🐾', title: t('home.bits.fandom.title'), text: t('home.bits.fandom.text') },
-	{ emoji: '🍔', title: t('home.bits.fuel.title'), text: t('home.bits.fuel.text') },
+	{ emoji: '🍜', title: t('home.bits.fuel.title'), text: t('home.bits.fuel.text') },
 	{ emoji: '✨', title: t('home.bits.future.title'), text: t('home.bits.future.text') },
 ];
 ---
@@ -35,7 +35,7 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 		<div class="hero-text">
 			<p class="hero-eyebrow"><span class="wave" aria-hidden="true">👋</span> {t('home.hi')}</p>
 			<h1 class="hero-title">
-				{t('home.iam')} <span class="rainbow-text">RainbowWolfer</span>
+				{t('home.iam')} <span class="rainbow-text">R.Wolfer</span>
 			</h1>
 			<p class="hero-aka">{t('home.aka')}</p>
 			<p class="hero-lead">{t('home.lead')}</p>
@@ -183,11 +183,11 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 	}
 
 	.hero-aka {
-		margin-top: 0.6rem;
-		color: var(--text-faint);
+		margin-top: 0.75rem;
+		color: var(--text-muted);
 		font-family: var(--font-display);
 		font-weight: 500;
-		font-size: 1.05rem;
+		font-size: 1.1rem;
 	}
 
 	.hero-lead {
