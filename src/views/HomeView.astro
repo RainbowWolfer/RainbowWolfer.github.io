@@ -19,9 +19,12 @@ const featured = await getFeaturedProjects();
 const [lead, ...rest] = featured;
 const posts = (await getPosts(lang)).slice(0, 3);
 
-const bits = [
+const bits: { emoji: string; title: string; text: string; wide?: boolean; link?: { href: string; label: string } }[] = [
 	{ emoji: '🖥️', title: t('home.bits.desktop.title'), text: t('home.bits.desktop.text'), wide: true },
 	{ emoji: '🎮', title: t('home.bits.games.title'), text: t('home.bits.games.text') },
+	{ emoji: '🤖', title: t('home.bits.ai.title'), text: t('home.bits.ai.text') },
+	{ emoji: '🐹', title: t('home.bits.go.title'), text: t('home.bits.go.text') },
+	{ emoji: '🥽', title: t('home.bits.vrchat.title'), text: t('home.bits.vrchat.text'), link: { href: site.vrchat, label: t('home.bits.vrchat.link') } },
 	{ emoji: '🐾', title: t('home.bits.fandom.title'), text: t('home.bits.fandom.text') },
 	{ emoji: '🍔', title: t('home.bits.fuel.title'), text: t('home.bits.fuel.text') },
 	{ emoji: '✨', title: t('home.bits.future.title'), text: t('home.bits.future.text') },
@@ -34,6 +37,7 @@ const bits = [
 			<h1 class="hero-title">
 				{t('home.iam')} <span class="rainbow-text">RainbowWolfer</span>
 			</h1>
+			<p class="hero-aka">{t('home.aka')}</p>
 			<p class="hero-lead">{t('home.lead')}</p>
 			<ul class="hero-tags">
 				<li class="chip">{t('home.pronouns')}</li>
@@ -64,17 +68,15 @@ const bits = [
 		</div>
 	</section>
 
-	{lead && (
-		<section class="container now">
-			<div class="now-card card">
-				<span class="now-label"><span class="pulse" aria-hidden="true"></span>{t('home.now.label')}</span>
-				<p class="now-text">{t('home.now.text')}</p>
-				<a class="text-link" href={localizePath(`/projects/${lead.id}/`, lang)}>
-					{t('home.now.link')} <Icon name="arrow-right" />
-				</a>
-			</div>
-		</section>
-	)}
+	<section class="container now">
+		<div class="now-card card">
+			<span class="now-label"><span class="pulse" aria-hidden="true"></span>{t('home.now.label')}</span>
+			<p class="now-text">{t('home.now.text')}</p>
+			<a class="text-link" href={localizePath('/projects/', lang)}>
+				{t('home.now.link')} <Icon name="arrow-right" />
+			</a>
+		</div>
+	</section>
 
 	<section class="section container" aria-labelledby="featured-title">
 		<div class="section-head">
@@ -100,6 +102,11 @@ const bits = [
 					<span class="bit-emoji" aria-hidden="true">{bit.emoji}</span>
 					<h3 class="bit-title">{bit.title}</h3>
 					<p class="bit-text">{bit.text}</p>
+					{bit.link && (
+						<a class="text-link bit-link" href={bit.link.href} target="_blank" rel="noopener">
+							{bit.link.label} <Icon name="external" />
+						</a>
+					)}
 				</li>
 			))}
 		</ul>
@@ -123,6 +130,7 @@ const bits = [
 			<div class="contact-actions">
 				<a class="btn btn-primary" href={`mailto:${site.email}`}><Icon name="mail" /> {t('home.contact.email')}</a>
 				<a class="btn" href={site.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+				<a class="btn" href={site.vrchat} target="_blank" rel="noopener"><Icon name="vr" /> VRChat</a>
 			</div>
 			<p class="contact-mail">{site.email}</p>
 		</div>
@@ -172,6 +180,14 @@ const bits = [
 
 	.hero-title .rainbow-text {
 		display: inline-block;
+	}
+
+	.hero-aka {
+		margin-top: 0.6rem;
+		color: var(--text-faint);
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.05rem;
 	}
 
 	.hero-lead {
@@ -375,6 +391,10 @@ const bits = [
 		margin-top: 0.35rem;
 	}
 
+	.bit-link {
+		margin-top: 0.75rem;
+	}
+
 	/* ---------- Posts ---------- */
 	.posts-grid {
 		display: grid;
@@ -450,6 +470,10 @@ const bits = [
 
 		.bento {
 			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.bit.wide {
+			grid-column: auto;
 		}
 	}
 

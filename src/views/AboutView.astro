@@ -16,13 +16,14 @@ const t = useTranslations(lang);
 const skills = [
 	{ emoji: '🖥️', title: t('about.skills.desktop'), items: ['C#', '.NET', 'WPF', 'XAML', 'UWP', 'HandyControl'] },
 	{ emoji: '🎮', title: t('about.skills.games'), items: ['Unity', 'C#', 'HLSL'] },
-	{ emoji: '🌐', title: t('about.skills.web'), items: ['HTML', 'CSS', 'TypeScript', 'Astro'] },
+	{ emoji: '🌐', title: t('about.skills.web'), items: ['Go', 'HTML', 'CSS', 'TypeScript', 'Astro'] },
+	{ emoji: '🤖', title: t('about.skills.ai'), items: ['AI agents', 'LLM APIs', 'MCP', 'Vibe coding'] },
 	{ emoji: '🧰', title: t('about.skills.tools'), items: ['Visual Studio', 'Git', 'GitHub Actions', 'Inno Setup'] },
 ];
 
 const dreams = [
-	{ emoji: '🧊', text: t('about.dream1') },
-	{ emoji: '🎞️', text: t('about.dream2') },
+	{ emoji: '🛠️', text: t('about.dream1') },
+	{ emoji: '🧊', text: t('about.dream2') },
 	{ emoji: '🕹️', text: t('about.dream3') },
 ];
 ---
@@ -59,6 +60,10 @@ const dreams = [
 			<a class="contact-row" href={site.github} target="_blank" rel="noopener">
 				<Icon name="github" size="20" />
 				<span>github.com/RainbowWolfer</span>
+			</a>
+			<a class="contact-row" href={site.vrchat} target="_blank" rel="noopener">
+				<Icon name="vr" size="20" />
+				<span>VRChat · {site.shortName}</span>
 			</a>
 		</aside>
 	</section>
@@ -186,7 +191,7 @@ const dreams = [
 
 	.skills {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
 		gap: 1.25rem;
 		margin-top: 1.5rem;
 	}
@@ -202,7 +207,7 @@ const dreams = [
 
 	.dreams {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 		gap: 1.25rem;
 		margin-top: 1.5rem;
 	}
