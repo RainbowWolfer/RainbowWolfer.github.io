@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import BiChip from '../components/BiChip.astro';
+import BurstEffect from '../components/BurstEffect.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { site } from '../lib/site';
 
@@ -26,7 +28,9 @@ const dreams = [
 ---
 <BaseLayout lang={lang} title={t('about.title')} description={t('about.p1')}>
 	<section class="container page-hero about-hero">
-		<img class="about-avatar" src={site.avatar} alt="" width="460" height="460" />
+		<button class="about-avatar" type="button" data-burst aria-label={t('home.petLabel')}>
+			<img src={site.avatar} alt="" width="460" height="460" />
+		</button>
 		<div>
 			<h1 class="page-title">{t('about.title')}</h1>
 			<p class="page-subtitle">{t('about.subtitle')}</p>
@@ -41,8 +45,8 @@ const dreams = [
 			<ul class="chip-list facts">
 				<li class="chip">{t('home.pronouns')}</li>
 				<li class="chip">🐺 {t('home.species')}</li>
-				<li class="chip">🏳️‍🌈 {t('home.pride')}</li>
 				<li class="chip">🍔 🍟 🌭 🍿 🍕</li>
+				<BiChip lang={lang} />
 			</ul>
 		</div>
 
@@ -84,6 +88,7 @@ const dreams = [
 			))}
 		</ul>
 	</section>
+	<BurstEffect />
 </BaseLayout>
 
 <style>
@@ -94,12 +99,30 @@ const dreams = [
 	}
 
 	.about-avatar {
+		flex: none;
 		width: clamp(84px, 14vw, 120px);
 		aspect-ratio: 1;
 		border-radius: 50%;
-		object-fit: cover;
+		overflow: hidden;
+		clip-path: circle(50%);
 		border: 4px solid var(--surface);
 		box-shadow: 0 0 0 3px var(--accent), var(--shadow-glow);
+		transition: transform 0.25s var(--ease-bounce);
+	}
+
+	.about-avatar:hover {
+		transform: scale(1.05);
+	}
+
+	.about-avatar:active {
+		transform: scale(0.95);
+	}
+
+	.about-avatar img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 50%;
 	}
 
 	.about-grid {

@@ -1,0 +1,23 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+<li class="chip bi-chip" data-secret hidden>
+	<span class="bi-flag" aria-hidden="true"></span>
+	{t('home.bi')}
+</li>
+
+<style>
+	.bi-flag {
+		width: 18px;
+		height: 12px;
+		border-radius: 3px;
+		background: linear-gradient(#d60270 0 40%, #9b4f96 40% 60%, #0038a8 60% 100%);
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+	}
+</style>

@@ -1,0 +1,91 @@
+---
+/**
+ * Easter egg: clicking any `[data-burst]` element boops it, sprays emoji
+ * and reveals every `[data-secret]` element on the page.
+ */
+---
+<script>
+	const EMOJIS: string[] = ['🐾', '💜', '🩷', '💙', '✨', '🐺', '⭐'];
+	const reduceMotion: boolean = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	const revealSecrets = (): void => {
+		document.querySelectorAll<HTMLElement>('[data-secret][hidden]').forEach((el) => {
+			el.hidden = false;
+			el.classList.add('secret-revealed');
+		});
+	};
+
+	const spray = (target: HTMLElement): void => {
+		const rect: DOMRect = target.getBoundingClientRect();
+		const cx: number = rect.left + rect.width / 2;
+		const cy: number = rect.top + rect.height / 2;
+		const count: number = 14;
+		for (let i = 0; i < count; i++) {
+			const el: HTMLSpanElement = document.createElement('span');
+			el.className = 'burst';
+			el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)] ?? '🐾';
+			const angle: number = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+			const dist: number = Math.max(rect.width, 120) * (0.55 + Math.random() * 0.45);
+			el.style.left = `${cx}px`;
+			el.style.top = `${cy}px`;
+			el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+			el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+			el.style.setProperty('--rot', `${Math.random() * 120 - 60}deg`);
+			document.body.appendChild(el);
+			el.addEventListener('animationend', () => el.remove());
+		}
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-burst]').forEach((button) => {
+		button.addEventListener('click', () => {
+			button.classList.remove('boop');
+			void button.offsetWidth;
+			button.classList.add('boop');
+			revealSecrets();
+			if (!reduceMotion) {
+				spray(button);
+			}
+		});
+	});
+</script>
+
+<style is:global>
+	.boop img {
+		animation: boop 0.5s var(--ease-bounce);
+	}
+
+	@keyframes boop {
+		0% { transform: scale(1); }
+		35% { transform: scale(0.88) rotate(-6deg); }
+		70% { transform: scale(1.06) rotate(3deg); }
+		100% { transform: scale(1); }
+	}
+
+	.burst {
+		position: fixed;
+		z-index: 40;
+		pointer-events: none;
+		font-size: 1.5rem;
+		translate: -50% -50%;
+		animation: burst 0.9s var(--ease) forwards;
+	}
+
+	@keyframes burst {
+		0% { transform: translate(0, 0) scale(0.4) rotate(0); opacity: 1; }
+		70% { opacity: 1; }
+		100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+	}
+
+	[data-secret][hidden] {
+		display: none !important;
+	}
+
+	.secret-revealed {
+		animation: secret-pop 0.45s var(--ease-bounce);
+	}
+
+	@keyframes secret-pop {
+		0% { opacity: 0; transform: scale(0.6); }
+		100% { opacity: 1; transform: scale(1); }
+	}
+</style>

@@ -27,6 +27,8 @@
 	--muted-status: #9a93bf;
 
 	--rainbow: linear-gradient(90deg, #ff6b9a, #ffa65c, #ffe066, #5ef0a8, #5cc8ff, #a98bff);
+	/* Same hues, but ends where it starts so it can loop without a seam. */
+	--rainbow-loop: linear-gradient(90deg, #ff6b9a, #ffa65c, #ffe066, #5ef0a8, #5cc8ff, #a98bff, #ff6b9a);
 	--brand-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
 
 	--shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.7);
@@ -257,8 +259,9 @@ main {
 }
 
 .rainbow-text {
-	background: var(--rainbow);
+	background: var(--rainbow-loop);
 	background-size: 200% 100%;
+	background-repeat: repeat-x;
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;

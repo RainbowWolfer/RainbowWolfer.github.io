@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
+import BiChip from '../components/BiChip.astro';
+import BurstEffect from '../components/BurstEffect.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 import { getFeaturedProjects, getPosts } from '../lib/content';
 import { site } from '../lib/site';
@@ -36,8 +38,8 @@ const bits = [
 			<ul class="hero-tags">
 				<li class="chip">{t('home.pronouns')}</li>
 				<li class="chip">🐺 {t('home.species')}</li>
-				<li class="chip">🏳️‍🌈 {t('home.pride')}</li>
 				<li class="chip">💻 C# · WPF</li>
+				<BiChip lang={lang} />
 			</ul>
 			<div class="hero-actions">
 				<a class="btn btn-primary" href={localizePath('/projects/', lang)}>
@@ -125,40 +127,8 @@ const bits = [
 			<p class="contact-mail">{site.email}</p>
 		</div>
 	</section>
+	<BurstEffect />
 </BaseLayout>
-
-<script>
-	const EMOJIS: string[] = ['🐾', '💜', '🌈', '✨', '🐺', '💖', '⭐'];
-	const reduceMotion: boolean = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	document.querySelectorAll<HTMLButtonElement>('[data-burst]').forEach((button) => {
-		button.addEventListener('click', () => {
-			button.classList.remove('boop');
-			void button.offsetWidth;
-			button.classList.add('boop');
-			if (reduceMotion) {
-				return;
-			}
-			const rect: DOMRect = button.getBoundingClientRect();
-			const cx: number = rect.left + rect.width / 2;
-			const cy: number = rect.top + rect.height / 2;
-			for (let i = 0; i < 14; i++) {
-				const el: HTMLSpanElement = document.createElement('span');
-				el.className = 'burst';
-				el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)] ?? '🐾';
-				const angle: number = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
-				const dist: number = rect.width * (0.55 + Math.random() * 0.45);
-				el.style.left = `${cx}px`;
-				el.style.top = `${cy}px`;
-				el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-				el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-				el.style.setProperty('--rot', `${Math.random() * 120 - 60}deg`);
-				document.body.appendChild(el);
-				el.addEventListener('animationend', () => el.remove());
-			}
-		});
-	});
-</script>
 
 <style>
 	/* ---------- Hero ---------- */
@@ -298,37 +268,11 @@ const bits = [
 		transform: scale(0.96);
 	}
 
-	.avatar:global(.boop) img {
-		animation: boop 0.5s var(--ease-bounce);
-	}
-
-	@keyframes boop {
-		0% { transform: scale(1); }
-		35% { transform: scale(0.88) rotate(-6deg); }
-		70% { transform: scale(1.06) rotate(3deg); }
-		100% { transform: scale(1); }
-	}
-
 	.avatar-hint {
 		font-family: var(--font-display);
 		font-size: 0.95rem;
 		color: var(--text-faint);
 		transform: rotate(-3deg);
-	}
-
-	:global(.burst) {
-		position: fixed;
-		z-index: 40;
-		pointer-events: none;
-		font-size: 1.5rem;
-		translate: -50% -50%;
-		animation: burst 0.9s var(--ease) forwards;
-	}
-
-	@keyframes burst {
-		0% { transform: translate(0, 0) scale(0.4) rotate(0); opacity: 1; }
-		70% { opacity: 1; }
-		100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
 	}
 
 	/* ---------- Now ---------- */
