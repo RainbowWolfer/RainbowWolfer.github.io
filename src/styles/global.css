@@ -24,6 +24,7 @@
 
 	--ok: #5ef0a8;
 	--warn: #ffc86b;
+	--unfinished: #ff9478;
 	--muted-status: #9a93bf;
 
 	--rainbow: linear-gradient(90deg, #ff6b9a, #ffa65c, #ffe066, #5ef0a8, #5cc8ff, #a98bff);
@@ -78,6 +79,7 @@
 
 	--ok: #12a868;
 	--warn: #c27a00;
+	--unfinished: #cf5130;
 	--muted-status: #7d74a0;
 
 	--shadow-card: 0 1px 2px rgb(40 20 90 / 0.05), 0 16px 36px -24px rgb(40 20 90 / 0.3);

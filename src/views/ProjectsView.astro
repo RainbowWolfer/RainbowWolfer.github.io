@@ -20,7 +20,7 @@ for (const project of projects) {
 	groups.set(project.data.year, list);
 }
 const years: number[] = [...groups.keys()].sort((a, b) => b - a);
-const statuses = ['active', 'archived', 'private'] as const;
+const statuses = ['active', 'archived', 'unfinished', 'private'] as const;
 ---
 <BaseLayout lang={lang} title={t('projects.title')} description={t('projects.subtitle')}>
 	<section class="container page-hero">

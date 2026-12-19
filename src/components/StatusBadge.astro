@@ -15,6 +15,7 @@ const t = useTranslations(lang);
 const icons: Record<Props['status'], IconName> = {
 	active: 'activity',
 	archived: 'archive',
+	unfinished: 'pause',
 	private: 'lock',
 };
 ---
@@ -47,6 +48,10 @@ const icons: Record<Props['status'], IconName> = {
 
 	.status-private {
 		--status-color: var(--warn);
+	}
+
+	.status-unfinished {
+		--status-color: var(--unfinished);
 	}
 
 	.status-hint {

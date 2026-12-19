@@ -2,14 +2,12 @@
 title: FrontLine
 year: 2020
 kind: game
-status: archived
-featured: true
-order: 5
+status: unfinished
 emoji: 🎯
 accent: '#ff8a5c'
 summary:
-  en: A first-person shooter built in Unity, complete with enemy AI.
-  zh: 一款用 Unity 制作的第一人称射击游戏，带有敌人 AI。
+  en: An early, unfinished Unity FPS tech-test prototype with basic enemy AI.
+  zh: 早年用 Unity 做技术测试的第一人称射击小原型，带基础敌人 AI，同样半途而废了。
 stack: [Unity, C#]
 repo: https://github.com/RainbowWolfer/FrontLine
 ---

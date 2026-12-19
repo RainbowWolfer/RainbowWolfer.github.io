@@ -72,7 +72,7 @@ const en = {
 	'home.now.text': 'Day job by day, side projects by night — desktop apps, small open-source tools and AI agents, built in my free time.',
 	'home.now.link': 'See projects',
 	'home.featured.title': 'Featured projects',
-	'home.featured.subtitle': 'The things I am most proud of (so far).',
+	'home.featured.subtitle': 'A few apps, tools and experiments from along the way.',
 	'home.featured.all': 'All projects',
 	'home.bits.title': 'Little bits about me',
 	'home.bits.desktop.title': 'Desktop apps',
@@ -120,9 +120,11 @@ const en = {
 
 	'status.active': 'Active',
 	'status.archived': 'Archived',
+	'status.unfinished': 'Unfinished',
 	'status.private': 'Not public',
 	'status.active.hint': 'Actively developed',
 	'status.archived.hint': 'Finished or no longer maintained',
+	'status.unfinished.hint': 'Half-finished prototype, shelved mid-way',
 	'status.private.hint': 'Source code not published',
 
 	'kind.app': 'App',
@@ -192,7 +194,7 @@ const zh: Record<UIKey, string> = {
 	'home.now.text': '白天上班，晚上折腾业余项目 —— 桌面应用、开源小工具和 AI 小助手，都在空闲时间慢慢做。',
 	'home.now.link': '看看项目',
 	'home.featured.title': '代表作',
-	'home.featured.subtitle': '目前为止最让我骄傲的几个作品。',
+	'home.featured.subtitle': '一路走来做过的几个应用、小工具与早期尝试。',
 	'home.featured.all': '全部项目',
 	'home.bits.title': '关于我的小碎片',
 	'home.bits.desktop.title': '桌面应用',
@@ -240,9 +242,11 @@ const zh: Record<UIKey, string> = {
 
 	'status.active': '开发中',
 	'status.archived': '已归档',
+	'status.unfinished': '半途而废',
 	'status.private': '未公开',
 	'status.active.hint': '仍在积极开发',
 	'status.archived.hint': '已完成或不再维护',
+	'status.unfinished.hint': '做到一半搁置的早期尝试',
 	'status.private.hint': '源码未公开',
 
 	'kind.app': '应用',

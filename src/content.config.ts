@@ -21,7 +21,7 @@ const projects = defineCollection({
 		endYear: z.number().int().optional(),
 		ongoing: z.boolean().default(false),
 		kind: z.enum(['app', 'game', 'tool']),
-		status: z.enum(['active', 'archived', 'private']),
+		status: z.enum(['active', 'archived', 'unfinished', 'private']),
 		featured: z.boolean().default(false),
 		order: z.number().default(100),
 		emoji: z.string(),

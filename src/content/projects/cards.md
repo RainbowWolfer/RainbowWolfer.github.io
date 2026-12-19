@@ -2,11 +2,11 @@
 title: CARDS
 year: 2021
 kind: game
-status: private
+status: unfinished
 emoji: 🃏
 accent: '#a98bff'
 summary:
-  en: A Unity game mixing card play with rogue-like runs.
-  zh: 一款融合卡牌与 Rogue-like 玩法的 Unity 游戏。
+  en: An unfinished Unity prototype mixing card mechanics with rogue-like runs (private repo).
+  zh: 一款融合卡牌与 Rogue-like 玩法、做到一半搁置的 Unity 游戏原型（仓库未公开）。
 stack: [Unity, C#]
 ---
