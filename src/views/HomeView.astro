@@ -5,6 +5,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import BiChip from '../components/BiChip.astro';
 import BurstEffect from '../components/BurstEffect.astro';
+import VrchatGallery from '../components/VrchatGallery.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
 import { getFeaturedProjects, getPosts } from '../lib/content';
 import { site } from '../lib/site';
@@ -61,7 +62,7 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 		<div class="hero-art">
 			<div class="avatar-ring">
 				<button class="avatar" type="button" data-burst aria-label={t('home.petLabel')}>
-					<img src={site.avatar} alt="" width="460" height="460" />
+					<img src={site.avatar} alt="" width="640" height="640" />
 				</button>
 			</div>
 			<span class="avatar-hint" aria-hidden="true">{t('home.pet')} ↑</span>
@@ -111,6 +112,8 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 			))}
 		</ul>
 	</section>
+
+	<VrchatGallery lang={lang} />
 
 	<section class="section container" aria-labelledby="posts-title">
 		<div class="section-head">
