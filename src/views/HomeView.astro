@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import BiChip from '../components/BiChip.astro';
+import PronounChip from '../components/PronounChip.astro';
 import BurstEffect from '../components/BurstEffect.astro';
 import VrchatGallery from '../components/VrchatGallery.astro';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -41,7 +42,7 @@ const bits: { emoji: string; title: string; text: string; wide?: boolean; link?:
 			<p class="hero-aka">{t('home.aka')}</p>
 			<p class="hero-lead">{t('home.lead')}</p>
 			<ul class="hero-tags">
-				<li class="chip">{t('home.pronouns')}</li>
+				<PronounChip lang={lang} />
 				<li class="chip">🐺 {t('home.species')}</li>
 				<li class="chip">💻 C# · WPF</li>
 				<BiChip lang={lang} />

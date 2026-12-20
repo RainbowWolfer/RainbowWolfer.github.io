@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+<li class="chip">
+	<Icon name="mars" class="pronoun-icon" />
+	{t('home.pronouns')}
+</li>
+
+<style>
+	.pronoun-icon {
+		color: var(--info);
+	}
+</style>
